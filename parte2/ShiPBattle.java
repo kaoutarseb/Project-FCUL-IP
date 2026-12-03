@@ -1,23 +1,28 @@
-public class ShiPBattle {
+public class ShIPBattle {
+    private final int rows;
+    private final int cols;
+    private final Piece[][] initialBoard;
+    private final int[] rowClues;
+    private final int[] colClues;
+    //private final Piece[][] Board;
 
-    private Piece [][] board ;
-    
     public static boolean definesBoard(int rows, int cols, int[] cellsInitiallyFilled, Piece[] initialPieces, int[] rowClues, int[] colClues){
         if ( rows < 3 || rows > 10 || cols < 3 || cols > 10){
             return false;
         }
-        if (!numerosDistintos(cellsInitiallyFilled , rows, cols)){
+        if (!DistintNumbers(cellsInitiallyFilled , rows, cols)){
             return false;
         }
         if (initialPieces.length != cellsInitiallyFilled.length || !validClues(rows, cols, rowClues, colClues) || !notNull(initialPieces) ){
             return false;
         }
-        //TODO _VERIFICAR QUE ADMITE SÓ UMA SOLUÇAO
-
+        if (!hasOneSolution(rows, cols, cellsInitiallyFilled, initialPieces, rowClues, colClues)){
+            return false;
+        }
         return true;
     }
 
-    public static boolean numerosDistintos(int [] v, int rows, int cols){
+    public static boolean DistintNumbers(int [] v, int rows, int cols){
         if (v == null)
                 return false;
         for (int i = 0 ; i < v.length ; i++){
@@ -46,12 +51,12 @@ public class ShiPBattle {
         int countRowClues = 0;
         int countColClues = 0;
         for (int row = 0 ; row < rowClues.length; row ++){
-            countRowClues += rowClues[i];
+            countRowClues += rowClues[row];
             if (rowClues[row] < 0)
                 return false;
         }
         for (int col = 0 ; col < colClues.length; col ++){
-            countColClues += colClues[i];
+            countColClues += colClues[col];
             if (rowClues[col] < 0)
                 return false;
         }
@@ -60,8 +65,60 @@ public class ShiPBattle {
 
         return true;
     }
+    static boolean hasOneSolution(int rows, int cols, int[] cellsInitiallyFilled, Piece[] initialPieces, int[] rowClues, int[] colClues){
+        Piece [][] initialBoard = buildBoard(rows, cols, cellsInitiallyFilled, initialPieces);
+        ShIPBattleSolver solution = new ShIPBattleSolver (rows, cols, initialBoard, rowClues, colClues );
+    return solution.howManySolutions() == 1;
+    }
 
-    public ShIPBattle(int rows, int cols, int[] cellsInitiallyFilled, Piece[]initialPieces, int[] rowClues, int[] colClues){
+    private static Piece[][] buildBoard(int rows, int cols, int[] cells, Piece[] pieces){
+        Piece [][] Board = new Piece[rows][cols];
+        for (int i = 0 ; i < Board.length ; i++ ){
+                for (int j = 0 ; j < Board[i].length ; j++){
+                    Board[i][j] = initialPieces[i * cols + j];
+                }
+        }
+    }
+
+    public ShIPBattle(int rows, int cols, int[] cellsInitiallyFilled, Piece[] initialPieces, int[] rowClues, int[] colClues){
+        this.rows = rows;
+        this.cols = cols;
+        this.initialBoard =  buildBoard(rows,cols, cellsInitiallyFilled, initialPieces);
+        this.rowClues = new int [rows];
+        for (int i = 0 ; i < rows; i++)
+            this.rowClues [i] = rowClues [i];
+        this.colClues = new int [cols];
+        for (int i = 0 ; i < cols; i++)
+            this.colClues [i] = colClues [i];
 
     }
+
+    public int rows() {
+        return this.rows;
+    }
+
+    public int columns(){
+        return this.cols;
+    }
+
+    public int getRowClue(int row){
+        return this.rowClues[row - 1];
+    }
+
+    public int getColClue(int col){
+        return this.colClues[col - 1];
+    }
+
+    public boolean hasInitialPiece(int row, int col){
+        return initialBoard[row - 1][col - 1] != null;
+    }
+
+    public Piece getInitialPiece(int row, int col){
+        return initialBoard[row - 1][col - 1];
+    }
+
+    public Piece getPieceOfSolution(int row, int col){
+        return todo;
+    }
 }
+    
