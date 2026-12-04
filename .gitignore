@@ -1,1 +1,6 @@
-materialFornecido
+# Ignora absolutamente tudo na pasta (fx/, doc/, .class, etc.)
+*
+
+# Permite apenas o .gitignore e os vossos ficheiros de código .java
+!.gitignore
+!*.java
