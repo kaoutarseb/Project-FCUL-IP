@@ -1,10 +1,12 @@
+import java.util.Arrays;
+
 public class ShIPBattle {
     private final int rows;
     private final int cols;
     private final Piece[][] initialBoard;
     private final int[] rowClues;
     private final int[] colClues;
-    //private final Piece[][] Board;
+    private final Piece[][] Board;
 
     public static boolean definesBoard(int rows, int cols, int[] cellsInitiallyFilled, Piece[] initialPieces, int[] rowClues, int[] colClues){
         if ( rows < 3 || rows > 10 || cols < 3 || cols > 10){
@@ -75,9 +77,9 @@ public class ShIPBattle {
         Piece [][] Board = new Piece[rows][cols];
         for (int i = 0 ; i < Board.length ; i++ ){
                 for (int j = 0 ; j < Board[i].length ; j++){
-                    Board[i][j] = initialPieces[i * cols + j];
+                    Board[i][j] = pieces[i * cols + j];
                 }
-        }
+        }return Board;
     }
 
     public ShIPBattle(int rows, int cols, int[] cellsInitiallyFilled, Piece[] initialPieces, int[] rowClues, int[] colClues){
@@ -90,7 +92,7 @@ public class ShIPBattle {
         this.colClues = new int [cols];
         for (int i = 0 ; i < cols; i++)
             this.colClues [i] = colClues [i];
-
+        this.Board = buildBoard(rows, cols, cellsInitiallyFilled, initialPieces);
     }
 
     public int rows() {
@@ -118,7 +120,27 @@ public class ShIPBattle {
     }
 
     public Piece getPieceOfSolution(int row, int col){
-        // return todo;
+         return todo;
     }
-}
+    public String toString(){
+
+    }
+    public boolean samePieces(ShIPBattle other){
+        if (other.Board.length != this.Board.length ){
+            return false;
+        }
+        for (int i = 0 ; i < this.Board.length; i ++ ){
+            for ( int j = 0 ; j < this.Board[i].length ; j++){
+                if (other.Board[i].length != this.Board[i].length || other.Board[i][j] != this.Board[i][j] )
+                    return false;
+            }
+        }
+        
+        if (  Arrays.equals(this.colClues, other.colClues);  || this.colClues != other.colClues || this.rowClues != other.rowClues ){
+            return false;
+        }
+
+        return true;
+    }
+}   
     
