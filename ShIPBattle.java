@@ -120,7 +120,9 @@ public class ShIPBattle {
     }
 
     public Piece getPieceOfSolution(int row, int col){
-         return todo;
+        Piece[][][] solutions = findSolutions(1);
+
+         return solutions[0][row - 1][col - 1];
     }
     public String toString(){
 
@@ -130,17 +132,25 @@ public class ShIPBattle {
             return false;
         }
         for (int i = 0 ; i < this.Board.length; i ++ ){
-            for ( int j = 0 ; j < this.Board[i].length ; j++){
-                if (other.Board[i].length != this.Board[i].length || other.Board[i][j] != this.Board[i][j] )
+                if (other.Board[i].length != this.Board[i].length || Arrays.equals(this.Board[i], (other.Board[i]) ))
                     return false;
-            }
+            
         }
         
-        if (  Arrays.equals(this.colClues, other.colClues);  || this.colClues != other.colClues || this.rowClues != other.rowClues ){
+        if ( !Arrays.equals(this.colClues, other.colClues)   || !Arrays.equals(this.rowClues, other.rowClues);  ){
             return false;
         }
 
         return true;
     }
+    /*
+     if( this.colClues != other.colClues || this.rowClues != other.rowClues ){
+     for (int i = 0 ; i < this.Board.length; i ++ ){
+            for ( int j = 0 ; j < this.Board[i].length ; j++){
+                if (other.Board[i].length != this.Board[i].length || other.Board[i][j] != this.Board[i][j] )
+                    return false;
+            }
+        }
+      */
 }   
     
