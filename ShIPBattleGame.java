@@ -2,12 +2,13 @@ public class ShIPBattleGame {
 
 	private ShIPBattle	board;
 	private Piece[][]	boardGame;
-	private final int	hints;
+	private int	hints;
 
 	public ShIPBattleGame(ShIPBattle board, int hints)
 	{
 		this.hints = hints;
 		this.board = board;
+		this.boardGame = new Piece[this.board.rows()][this.board.columns()];
 
 		for (int i = 0; i < this.board.rows(); i++)
 		{
@@ -66,6 +67,79 @@ public class ShIPBattleGame {
 
 	public boolean isFilled(int row, int col)
 	{
-		t
+		return this.boardGame[row - 1][col - 1].toChar() != '.';
+	}
+
+	public Piece getPiece(int row, int col)
+	{
+		return this.boardGame[row - 1][col - 1];
+	}
+
+	public void fill(int row, int col, Piece piece)
+	{
+		this.boardGame[row - 1][col - 1] = piece;
+	}
+
+	public void unfill(int row, int col, Piece piece)
+	{
+		this.boardGame[row - 1][col - 1] = null;
+	}
+
+	public void fillRowWithWater(int row)
+	{
+		for (int j = 0; j < this.board.columns(); j++)
+			this.boardGame[row - 1][j] = Piece.WATER;
+	}
+
+	public void fillColWithWater(int col)
+	{
+		for (int j = 0; j < this.board.rows(); j++)
+			this.boardGame[j][col - 1] = Piece.WATER;
+	}
+
+	public void fillRemainingWithWater()
+	{
+		for (int i = 0; i < this.board.rows(); i++)
+		{
+			for (int j = 0; j < this.board.rows(); j++)
+			{
+				if (this.boardGame[i][j] == null)
+					fill(i + 1, j + 1, Piece.WATER);
+			}
+		}
+	}
+
+	public boolean checkIfCorrectUsingHint()
+	{
+		this.hints--;
+		for (int i = 0; i < this.board.rows(); i++)
+		{
+			for (int j = 0; j < this.board.rows(); j++)
+			{
+				if (this.boardGame[i][j] != null && this.getInitialPiece(i + 1, j + 1) != this.boardGame[i][j])
+					return false;
+			}
+		}
+		return true;
+	}
+
+	public String toString()
+	{
+		StringBuilder str = new StringBuilder();
+	
+		if (this.isOver())
+			str.append("Tabuleiro resolvido\n");
+		else
+			str.append("Tabuleiro ainda não resolvido\n");
+		for (int i = 0; i < this.board.rows(); i++)
+		{
+			for (int j = 0; j < this.board.rows(); j++)
+				str.append(getPiece(i + 1, j + 1).toChar());
+			str.append(' ').append(this.board.getRowClue(i + 1));
+		}
+		for (int i = 1; i <= this.board.columns(); i++)
+			str.append(this.board.getColClue(i + 1));
+		str.append('\n').append(this.hints).append(" dicas disponiveis.");
+		return str.toString();
 	}
 }

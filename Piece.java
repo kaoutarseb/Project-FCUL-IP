@@ -2,7 +2,7 @@ public enum Piece {
     WATER, CIRCLE, LEFT, RIGHT, TOP, BOTTOM, MIDDLE;
 
     public char toChar(){
-        char character = 'X';
+        char character = '.';
         switch(this){
             case WATER : character = 'X';   break;
             case CIRCLE : character = 'C';  break;
