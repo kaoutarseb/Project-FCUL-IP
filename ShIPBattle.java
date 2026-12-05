@@ -125,8 +125,25 @@ public class ShIPBattle {
          return solutions[0][row - 1][col - 1];
     }
     public String toString(){
+        StringBuilder sb = new StringBuilder();
+        for( int row = 0 ; row <= this.rows; row ++){
+            for (int col = 0 ; col <= this.cols ; col++){
+                if (this.Board[row][col] == null)
+                    sb.append('.');
+                else 
+                    sb.append(toChar(this.Board[row][col]));
+                if (row == rows)
+                    sb.append(' '+ rowClues[row] + "\n");
 
+            }
+        }
+        for (int col = 0 ; col <= this.cols ; col++){
+            sb.append(colClues[col]);
+        }return sb.toString();
     }
+
+
+    
     public boolean samePieces(ShIPBattle other){
         if (other.Board.length != this.Board.length ){
             return false;
@@ -137,7 +154,7 @@ public class ShIPBattle {
             
         }
         
-        if ( !Arrays.equals(this.colClues, other.colClues)   || !Arrays.equals(this.rowClues, other.rowClues);  ){
+        if ( !Arrays.equals(this.colClues, other.colClues)   || !Arrays.equals(this.rowClues, other.rowClues)  ){
             return false;
         }
 
