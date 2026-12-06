@@ -175,7 +175,7 @@ public class ShIPBattleRandom {
 	{
 		int[] rowClues = new int[cols];
 		int j = 0;
-		for (int i = cols; i < board.length(); i += cols + 1)
+		for (int i = cols; i < (board.length() - cols); i += cols + 1)
 			rowClues[j++] = board.charAt(i) - '0';
 		return rowClues;
 	}
