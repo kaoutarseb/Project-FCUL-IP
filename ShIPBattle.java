@@ -171,7 +171,7 @@ public class ShIPBattle {
     }
     for (int j = 0; j < cols; j++) {
         sb.append(colClues[j]);
-    }
+    }sb.append('\n');
     return sb.toString();
 
     }
@@ -184,7 +184,7 @@ public class ShIPBattle {
             return false;
         }
         for (int i = 0 ; i < this.Board.length; i ++ ){
-            if (Arrays.equals(this.Board[i], other.Board[i] ))
+            if (!Arrays.equals(this.Board[i], other.Board[i] ))
                 return false;
             
         }
