@@ -67,7 +67,7 @@ public class ShIPBattleGame {
 
 	public boolean isFilled(int row, int col)
 	{
-		return this.boardGame[row - 1][col - 1].toChar() != '.';
+		return this.boardGame[row - 1][col - 1] != null;
 	}
 
 	public Piece getPiece(int row, int col)
@@ -116,7 +116,7 @@ public class ShIPBattleGame {
 		{
 			for (int j = 0; j < this.board.rows(); j++)
 			{
-				if (this.boardGame[i][j] != null && this.getInitialPiece(i + 1, j + 1) != this.boardGame[i][j])
+				if (this.boardGame[i][j] != null && this.board.getPieceOfSolution(i + 1, j + 1) != this.boardGame[i][j])
 					return false;
 			}
 		}
@@ -134,11 +134,11 @@ public class ShIPBattleGame {
 		for (int i = 0; i < this.board.rows(); i++)
 		{
 			for (int j = 0; j < this.board.rows(); j++)
-				str.append(getPiece(i + 1, j + 1) != null ? getPiece(i, j) : '.');
+				str.append(getPiece(i + 1, j + 1) != null ? getPiece(i + 1, j + 1) : '.');
 			str.append(' ').append(this.board.getRowClue(i + 1));
 		}
 		for (int i = 1; i <= this.board.columns(); i++)
-			str.append(this.board.getColClue(i + 1));
+			str.append(this.board.getColClue(i));
 		str.append('\n').append(this.hints).append(" dicas disponiveis.");
 		return str.toString();
 	}
