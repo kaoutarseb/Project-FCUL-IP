@@ -184,7 +184,7 @@ public class ShIPBattle {
             return false;
         }
         for (int i = 0 ; i < this.Board.length; i ++ ){
-            if (Arrays.equals(this.Board[i], other.Board[i] ))
+            if (!Arrays.equals(this.Board[i], other.Board[i] ))
                 return false;
             
         }

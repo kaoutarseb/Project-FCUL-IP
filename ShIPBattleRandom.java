@@ -200,7 +200,6 @@ public class ShIPBattleRandom {
 
 	public ShIPBattle nextBoard()
 	{
-		System.out.println(rows + " x " + cols);
 		String board = randomBoard(rows, cols);
 		if (board == null)
 			return null;
