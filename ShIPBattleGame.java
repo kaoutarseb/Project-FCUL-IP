@@ -80,7 +80,7 @@ public class ShIPBattleGame {
 		this.boardGame[row - 1][col - 1] = piece;
 	}
 
-	public void unfill(int row, int col)
+	public void unfill(int row, int col, Piece piece)
 	{
 		this.boardGame[row - 1][col - 1] = null;
 	}
@@ -134,7 +134,7 @@ public class ShIPBattleGame {
 		for (int i = 0; i < this.board.rows(); i++)
 		{
 			for (int j = 0; j < this.board.rows(); j++)
-				str.append(getPiece(i + 1, j + 1).toChar());
+				str.append(getPiece(j, i) != null ? getPiece(j, i) : '.');
 			str.append(' ').append(this.board.getRowClue(i + 1));
 		}
 		for (int i = 1; i <= this.board.columns(); i++)
