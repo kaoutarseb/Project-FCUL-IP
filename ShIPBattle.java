@@ -15,6 +15,9 @@ public class ShIPBattle {
         if (!DistintNumbers(cellsInitiallyFilled , rows, cols)){
             return false;
         }
+        if (initialPieces == null) {
+            return false;
+        }
         if (initialPieces.length != cellsInitiallyFilled.length || !validClues(rows, cols, rowClues, colClues) || !notNull(initialPieces) ){
             return false;
         }
@@ -143,15 +146,34 @@ public class ShIPBattle {
                     sb.append(this.Board[row][col].toChar());
                     count ++;
                 }
-                if (count == this.rows)
-                    sb.append(' '+ this.rowClues[row] + "\n");
-
+                if (count == this.rows){
+                    sb.append(' '+ this.rowClues[row] );
+                    sb.append("\n");
+                }
             }
         }
         for (int col = 0 ; col < this.cols ; col++){
             sb.append(colClues[col]);
         }return sb.toString();
     }
+
+    public String toString2(){
+        StringBuilder sb = new StringBuilder();
+        int count = 0;
+        for( int i = 0 ; i < this.rows;  i ++){
+            if (this.Board[i / this.cols][i % this.cols] == null){
+                    sb.append('.');
+                    
+                }    
+            else{ 
+                sb.append(this.Board[row][col].toChar());
+                
+        }
+        for (int col = 0 ; col < this.cols ; col++){
+            sb.append(colClues[col]);
+        }return sb.toString();
+    }
+
 
 
     
