@@ -3,10 +3,10 @@ import java.util.Arrays;
 public class ShIPBattle {
     private final int rows;
     private final int cols;
-    private final Piece[][] initialBoard;
     private final int[] rowClues;
     private final int[] colClues;
     private final Piece[][] Board;
+    private final Piece[][] solution;
 
     public static boolean definesBoard(int rows, int cols, int[] cellsInitiallyFilled, Piece[] initialPieces, int[] rowClues, int[] colClues){
         if ( rows < 3 || rows > 10 || cols < 3 || cols > 10){
@@ -26,10 +26,15 @@ public class ShIPBattle {
 
     public static boolean DistintNumbers(int [] v, int rows, int cols){
         if (v == null)
-                return false;
+            return false;
         for (int i = 0 ; i < v.length ; i++){
-            if (v[i] != i)
+            if (v[i] < 0 || v[i] > rows * cols)
                 return false;
+            for (int j = i + 1; j < v.length; j++) {
+            if (v[i] == v[j]) {
+                return false;
+            }
+        }
         }return true;
 
     }
@@ -59,7 +64,7 @@ public class ShIPBattle {
         }
         for (int col = 0 ; col < colClues.length; col ++){
             countColClues += colClues[col];
-            if (rowClues[col] < 0)
+            if (colClues[col] < 0)
                 return false;
         }
         if (countRowClues != 10 || countColClues != 10)
@@ -67,32 +72,33 @@ public class ShIPBattle {
 
         return true;
     }
+  
     static boolean hasOneSolution(int rows, int cols, int[] cellsInitiallyFilled, Piece[] initialPieces, int[] rowClues, int[] colClues){
         Piece [][] initialBoard = buildBoard(rows, cols, cellsInitiallyFilled, initialPieces);
-        ShIPBattleSolver solution = new ShIPBattleSolver (rows, cols, initialBoard, rowClues, colClues );
-    return solution.howManySolutions() == 1;
+        ShIPBattleSolver solver = new ShIPBattleSolver(rows, cols, initialBoard, rowClues, colClues);
+        return solver.howManySolutions(2) == 1;
     }
 
     private static Piece[][] buildBoard(int rows, int cols, int[] cells, Piece[] pieces){
         Piece [][] Board = new Piece[rows][cols];
-        for (int i = 0 ; i < Board.length ; i++ ){
-                for (int j = 0 ; j < Board[i].length ; j++){
-                    Board[i][j] = pieces[i * cols + j];
-                }
+        for (int i = 0 ; i < cells.length ; i++ ){
+            Board [ cells[i] / cols ][ cells[i] % cols] = pieces[i];
+            
         }return Board;
     }
 
     public ShIPBattle(int rows, int cols, int[] cellsInitiallyFilled, Piece[] initialPieces, int[] rowClues, int[] colClues){
         this.rows = rows;
         this.cols = cols;
-        this.initialBoard =  buildBoard(rows,cols, cellsInitiallyFilled, initialPieces);
+        this.Board =  buildBoard(rows,cols, cellsInitiallyFilled, initialPieces);
         this.rowClues = new int [rows];
         for (int i = 0 ; i < rows; i++)
             this.rowClues [i] = rowClues [i];
         this.colClues = new int [cols];
         for (int i = 0 ; i < cols; i++)
             this.colClues [i] = colClues [i];
-        this.Board = buildBoard(rows, cols, cellsInitiallyFilled, initialPieces);
+        ShIPBattleSolver solver = new ShIPBattleSolver(rows, cols, this.Board, this.rowClues, this.colClues);
+        this.solution = solver.findSolutions(1)[0];
     }
 
     public int rows() {
@@ -112,32 +118,37 @@ public class ShIPBattle {
     }
 
     public boolean hasInitialPiece(int row, int col){
-        return initialBoard[row - 1][col - 1] != null;
+        return Board[row - 1][col - 1] != null;
     }
 
     public Piece getInitialPiece(int row, int col){
-        return initialBoard[row - 1][col - 1];
+        return Board[row - 1][col - 1];
     }
 
     public Piece getPieceOfSolution(int row, int col){
-        Piece[][][] solutions = findSolutions(1);
 
-         return solutions[0][row - 1][col - 1];
+         return solution[row - 1][col - 1];
     }
+    
     public String toString(){
         StringBuilder sb = new StringBuilder();
-        for( int row = 0 ; row <= this.rows; row ++){
-            for (int col = 0 ; col <= this.cols ; col++){
-                if (this.Board[row][col] == null)
+        int count = 0;
+        for( int row = 0 ; row < this.rows; row ++){
+            for (int col = 0 ; col < this.cols ; col++){
+                if (this.Board[row][col] == null){
                     sb.append('.');
-                else 
-                    sb.append(toChar(this.Board[row][col]));
-                if (row == rows)
-                    sb.append(' '+ rowClues[row] + "\n");
+                    count++;
+                }    
+                else{ 
+                    sb.append(this.Board[row][col].toChar());
+                    count ++;
+                }
+                if (count == this.rows)
+                    sb.append(' '+ this.rowClues[row] + "\n");
 
             }
         }
-        for (int col = 0 ; col <= this.cols ; col++){
+        for (int col = 0 ; col < this.cols ; col++){
             sb.append(colClues[col]);
         }return sb.toString();
     }
