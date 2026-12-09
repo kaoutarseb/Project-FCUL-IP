@@ -80,7 +80,7 @@ public class ShIPBattleGame {
 		this.boardGame[row - 1][col - 1] = piece;
 	}
 
-	public void unfill(int row, int col, Piece piece)
+	public void unfill(int row, int col)
 	{
 		this.boardGame[row - 1][col - 1] = null;
 	}
