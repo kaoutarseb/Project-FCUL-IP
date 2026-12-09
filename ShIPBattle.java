@@ -133,7 +133,7 @@ public class ShIPBattle {
          return solution[row - 1][col - 1];
     }
     
-    public String toString(){
+    /*public String toString(){
         StringBuilder sb = new StringBuilder();
         int count = 0;
         for( int row = 0 ; row < this.rows; row ++){
@@ -156,34 +156,36 @@ public class ShIPBattle {
             sb.append(colClues[col]);
         }return sb.toString();
     }
-
-    public String toString2(){
-        StringBuilder sb = new StringBuilder();
-        int count = 0;
-        for( int i = 0 ; i < this.rows;  i ++){
-            if (this.Board[i / this.cols][i % this.cols] == null){
-                    sb.append('.');
-                    
-                }    
-            else{ 
-                sb.append(this.Board[row][col].toChar());
-                
+*/
+    public String toString() {
+    StringBuilder sb = new StringBuilder();
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            if (Board[i][j] == null) {
+                sb.append('.');
+            } else {
+                sb.append(Board[i][j].toChar());
+            }
         }
-        for (int col = 0 ; col < this.cols ; col++){
-            sb.append(colClues[col]);
-        }return sb.toString();
+        sb.append(' ').append(rowClues[i]).append('\n');
+    }
+    for (int j = 0; j < cols; j++) {
+        sb.append(colClues[j]);
+    }
+    return sb.toString();
+
     }
 
 
 
     
     public boolean samePieces(ShIPBattle other){
-        if (other.Board.length != this.Board.length ){
+        if ( rows != other.rows || cols != other.cols){
             return false;
         }
         for (int i = 0 ; i < this.Board.length; i ++ ){
-                if (other.Board[i].length != this.Board[i].length || Arrays.equals(this.Board[i], (other.Board[i]) ))
-                    return false;
+            if (Arrays.equals(this.Board[i], other.Board[i] ))
+                return false;
             
         }
         
