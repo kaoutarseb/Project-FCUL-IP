@@ -1,7 +1,7 @@
 import java.util.Scanner;
 import java.lang.Character;
 
-public class ShiPBattleTxt {
+public class ShIPBattleTxt {
     private static final String[] OPTIONS ={
         "Preencher com água (X)",
         "Preencher com peça de navio - Círculo (C)",
@@ -18,80 +18,104 @@ public class ShiPBattleTxt {
     };
     public static void main(String[] args) {
         Scanner reader = new Scanner(System.in);
+        boolean stillPlay = false;
         
         if (args.length == 2){
             int rows = Integer.parseInt(args[0]);
             int cols = Integer.parseInt(args[1]);
             ShIPBattleRandom rd = new  ShIPBattleRandom (rows, cols);
-        do {
-            ShIPBattle board = rd.nextBoard();
-            play( board,reader);
-            
-        }while (rd.hasNextBoard());
-        System.out.println("Não existe mais nenhum tabuleiro de tamanho 4 x 6 para jogar.");  
-    }
+            if (!rd.hasNextBoard()){
+                System.out.println("Não existe mais nenhum tabuleiro de tamanho " + rows + " x "+ cols+" para jogar."); 
+            }
+            else{
+                do {
+                ShIPBattle board = rd.nextBoard();
+                play( board , reader); 
+                System.out.print("Queres tentar resolver um novo tabuleiro (true/false) ");
+                stillPlay = reader.nextBoolean();
+                }while( stillPlay);
+                
+                System.out.println("Espero que tenhas gostado. Volta sempre!");
+            }
+        }
         reader.close();
     }
     
     public static void play(ShIPBattle board,Scanner reader){
+        int pos = 0;
         int play = 0;
         boolean valid;
         int rows= board.rows();
         int cols = board.columns();
         int hints = (int) Math.sqrt( board.rows()* board.columns());
         ShIPBattleGame game = new ShIPBattleGame(board, hints);
+
         System.out.println("As pistas do tabuleiro:");
-        board.toString();
+        System.out.print(board.toString());
         System.out.println("Tens disponíveis " + hints +" dicas. Boa sorte!");
+        
         do{
             printMenu();
-            do {
-                System.out.println("Jogada?");
-            if (reader.hasNextInt())
-                play = reader.nextInt();
-            valid = play < 11 && play >= 0;
-            if( valid)
-                playMove(reader, play, game);
-            else 
-                System.out.print("Jogada inválida, tenta novamente"); 
+            
+                System.out.print("Jogada? ");
+            do{  
+                if (reader.hasNextInt())
+                    play = reader.nextInt();
+                valid = play < 11 && play >= 0;
+                
+                if (play >= 0  && play <= 11){
+                    if (play >= 0  && play <= 6){
+                        pos = getPos(reader);
+
+                        if( board.hasInitialPiece(rowOfPosition( pos,cols), colOfPosition( pos,cols)))
+                            playMove1(reader, play, game ,rowOfPosition( pos,cols), colOfPosition( pos,cols));
+                    
+                    }else 
+                        playMove2(reader, play, game);
+                }
+                else 
+                    System.out.print("Jogada inválida, tenta novamente : "); 
             }while( !valid);
+            
             System.out.println("------------------");
             System.out.println("Estado do jogo:");
-            game.toString();
+            System.out.println(game.toString());
             System.out.println("------------------");
-            board.toString();
+            System.out.print(board.toString());
             System.out.println("------------------");
 
-        }while(game.isOver());
-        System.out.println("Parabéns, resolveste o tabuleiro!");
+        }while( !game.isOver());
+        System.out.println("Parabéns, resolveste o tabuleiro");
     }
 
-    public static void playMove(Scanner reader, int play, ShIPBattleGame game){
-        int row = 0;
-        int col = 0;
+    public static void playMove1(Scanner reader, int play, ShIPBattleGame game, int row, int col){
         switch (play){
             case 0:
-                game.fill(getRow(reader), getCol(reader), Piece.WATER);
+                game.fill(row, col, Piece.WATER);
                 break;
             case 1:
-                game.fill(getRow(reader), getCol(reader), Piece.CIRCLE);
+                game.fill(row, col, Piece.CIRCLE);
                 break;
             case 2 :
-                game.fill(getRow(reader), getCol(reader), Piece.LEFT);
+                game.fill(row, col, Piece.LEFT);
                 break;
             case 3 :
-                game.fill(getRow(reader), getCol(reader), Piece.RIGHT);
+                game.fill(row, col, Piece.RIGHT);
                 break;
             case 4 :
-                game.fill(getRow(reader), getCol(reader), Piece.TOP);
+                game.fill(row, col, Piece.TOP);
                 break;
             case 5 :
-                game.fill(getRow(reader), getCol(reader), Piece.BOTTOM);
+                game.fill(row, col, Piece.BOTTOM);
                 break;
             case 6:
-                game.fill(getRow(reader), getCol(reader), Piece.MIDDLE);
+                game.fill(row, col, Piece.MIDDLE);
                 break;
-            case 7:
+        }
+    }
+    public static void playMove2(Scanner reader, int play, ShIPBattleGame game){
+        switch (play){
+                case 7:
                 game.unfill(getRow(reader), getCol(reader));
                 break;
             case 8 :
@@ -108,20 +132,36 @@ public class ShiPBattleTxt {
                 break;
         }
     }
-    
     public static int getRow(Scanner reader){
         int row = 0;
-            System.out.print("Linha (começa em 1)?");
+            System.out.print("Linha (começa em 1)? ");
             if (reader.hasNextInt())
                 row = reader.nextInt();
         return row;
     }
     public static int getCol(Scanner reader){
         int col = 0;
-            System.out.print("Coluna (começa em 1)?");
+            System.out.print("Coluna (começa em 1)? ");
             if (reader.hasNextInt())
                 col = reader.nextInt();
         return col;
+    }
+    public static int getPos(Scanner reader){
+        int pos = 0;
+        System.out.print("Casa (0-index)? ");
+        if (reader.hasNextInt())
+            pos = reader.nextInt();
+
+  
+        return pos;
+    }
+
+    public static int rowOfPosition(int pos, int cols){
+        return  (pos / cols) +1;
+    }
+
+    public static int colOfPosition(int pos, int cols){
+        return (pos % cols) +1;
     }
 
     public static void printMenu(){
@@ -130,5 +170,7 @@ public class ShiPBattleTxt {
             System.out.println(i + " - " + OPTIONS[i]);
         }
     } 
+    
+
 }
 

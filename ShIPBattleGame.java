@@ -46,9 +46,9 @@ public class ShIPBattleGame {
 	{
 		for (int i = 0; i < this.board.rows(); i++)
 		{
-			for (int j = 0; j < this.board.rows(); j++)
+			for (int j = 0; j < this.board.columns(); j++)
 			{
-				if (this.board.getPieceOfSolution(i + 1, j + 1) != this.boardGame[i + 1][j + 1])
+				if (this.board.getPieceOfSolution(i + 1, j + 1) != this.boardGame[ i ][ j ])
 					return false;
 			}
 		}
@@ -142,4 +142,5 @@ public class ShIPBattleGame {
 		str.append('\n').append(this.hints).append(" dicas disponiveis.");
 		return str.toString();
 	}
+	
 }
