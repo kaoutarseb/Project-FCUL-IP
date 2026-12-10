@@ -104,7 +104,7 @@ public class ShIPBattleRandom {
 		if (rows == 5 && cols == 4)
 		{
 			board = this.boards5x4[rdom.nextInt(boards5x4.length)];
-			this.boards5x4 = removeBoard(boards4x5, board);
+			this.boards5x4 = removeBoard(boards5x4, board);
 			return (board);
 		}
 		if (rows == 4 && cols == 5)
@@ -137,10 +137,13 @@ public class ShIPBattleRandom {
 
 		int[] cellsInitiallyFilled = new int[count];
 		int j = 0;
+		int position = 0;
 		for (int i = 0; i < board.length(); i++)
 		{
 			if (board.charAt(i) != '.' && !Character.isDigit(board.charAt(i)))
-				cellsInitiallyFilled[j++] = i;
+				cellsInitiallyFilled[j++] = position;
+			if (!Character.isDigit(board.charAt(i)))
+				position++;
 		}
 		return cellsInitiallyFilled;
 	}
@@ -173,9 +176,9 @@ public class ShIPBattleRandom {
 
 	public static int[] parsingRow(String board, int rows, int cols)
 	{
-		int[] rowClues = new int[cols];
+		int[] rowClues = new int[rows];
 		int j = 0;
-		for (int i = cols; i < (board.length() - cols); i += cols + 1)
+		for (int i = cols; j < rows; i += cols + 1)
 			rowClues[j++] = board.charAt(i) - '0';
 		return rowClues;
 	}
@@ -194,10 +197,12 @@ public class ShIPBattleRandom {
 			return (this.board6x6_1 != null);
 		return false;	
 	}
-	
+
 	public ShIPBattle nextBoard()
 	{
 		String board = randomBoard(rows, cols);
+		if (board == null)
+			return null;
 		int[] cellsInitiallyFilled = parsingCells(board, rows, cols);
 		int[] rowClues = parsingRow(board, rows, cols);
 		int[] colClues = parsingCol(board, rows, cols);
