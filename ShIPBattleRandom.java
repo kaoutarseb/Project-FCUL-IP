@@ -1,6 +1,7 @@
 import java.util.Random;
 
 /**
+ * @author 67377 Gustavo Siqueira
  * Gerador aleatório de tabuleiros pré-definidos para o jogo ShIPBattle,
  * garantindo que nenhum tabuleiro é repetido dentro da mesma dimensão.
  */

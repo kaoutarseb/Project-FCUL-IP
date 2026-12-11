@@ -1,4 +1,5 @@
 /**
+ * @author 67377 Gustavo Siqueira
  * Representa uma sessão de jogo de ShIPBattle, gerindo o estado atual do tabuleiro
  * preenchido pelo jogador, a verificação da solução e as dicas disponíveis.
  */
