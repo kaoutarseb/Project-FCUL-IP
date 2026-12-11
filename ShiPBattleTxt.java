@@ -42,9 +42,10 @@ public class ShIPBattleTxt {
     }
     
     public static void play(ShIPBattle board,Scanner reader){
+        int row, col;
         int pos = 0;
         int play = 0;
-        boolean valid;
+        boolean valid ;
         int rows= board.rows();
         int cols = board.columns();
         int hints = (int) Math.sqrt( board.rows()* board.columns());
@@ -53,30 +54,44 @@ public class ShIPBattleTxt {
         System.out.println("As pistas do tabuleiro:");
         System.out.print(board.toString());
         System.out.println("Tens disponíveis " + hints +" dicas. Boa sorte!");
-        
         do{
             printMenu();
-            
-                System.out.print("Jogada? ");
-            do{  
+                System.out.print("Jogada? "); 
+            do{ 
                 if (reader.hasNextInt())
                     play = reader.nextInt();
-                valid = play < 11 && play >= 0;
                 
-                if (play >= 0  && play <= 11){
-                    if (play >= 0  && play <= 6){
-                        pos = getPos(reader);
-
-                        if( board.hasInitialPiece(rowOfPosition( pos,cols), colOfPosition( pos,cols)))
-                            playMove1(reader, play, game ,rowOfPosition( pos,cols), colOfPosition( pos,cols));
-                    
-                    }else 
-                        playMove2(reader, play, game);
+                 else {
+                    reader.next();
+                    play = -1;
                 }
-                else 
+                if (play >  11 || play < 0 ) 
                     System.out.print("Jogada inválida, tenta novamente : "); 
-            }while( !valid);
+                }while( play >  11 || play < 0 );
             
+            if (play >= 7 && play <= 11)
+                playMove2(reader, play,game);
+            else{
+                do{
+                    System.out.print("Casa (0-index)? "); 
+                    if (reader.hasNextInt())
+                        pos = reader.nextInt();
+                    else {
+                        reader.next();
+                        pos = -1;
+                    }
+                    row = rowOfPosition( pos,cols);
+                    col = colOfPosition( pos,cols);
+                    valid = row > 0 && row <= rows && col > 0 && col <= cols;
+                    if (!valid){
+                        System.out.println("Casa inválida.");
+                    } else if (game.hasInitialPiece(row, col) ){
+                        System.out.println("Essa casa já tem uma peça inicial.");
+                    }
+                } while(!valid || game.hasInitialPiece(row, col)) ;
+                playMove1(reader,play,  game,row,col);
+            }
+           
             System.out.println("------------------");
             System.out.println("Estado do jogo:");
             System.out.println(game.toString());
@@ -128,7 +143,11 @@ public class ShIPBattleTxt {
                 game.fillRemainingWithWater();
                 break;
             case 11 :
-                game.checkIfCorrectUsingHint();
+                if (game.checkIfCorrectUsingHint())
+                    System.out.println("Todas as casas preenchidas estão bem");
+                else
+                    System.out.println("As casas preenchidas não estão bem");
+
                 break;
         }
     }
@@ -165,7 +184,6 @@ public class ShIPBattleTxt {
     }
 
     public static void printMenu(){
-        System.out.println("Tens disponíveis 4 dicas. Boa sorte!");
         for (int i = 0 ; i< OPTIONS.length; i++){
             System.out.println(i + " - " + OPTIONS[i]);
         }

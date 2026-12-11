@@ -12,7 +12,7 @@ public class ShIPBattleGame {
 
 		for (int i = 0; i < this.board.rows(); i++)
 		{
-			for (int j = 0; j < this.board.rows(); j++)
+			for (int j = 0; j < this.board.columns(); j++)
 				boardGame[i][j] = board.getInitialPiece(i + 1, j + 1);
 		}
 	}
@@ -133,9 +133,12 @@ public class ShIPBattleGame {
 			str.append("Tabuleiro ainda não resolvido\n");
 		for (int i = 0; i < this.board.rows(); i++)
 		{
-			for (int j = 0; j < this.board.rows(); j++)
-				str.append(getPiece(i + 1, j + 1) != null ? getPiece(i + 1, j + 1).toChar() : '.');
-			str.append(' ').append(this.board.getRowClue(i + 1)).append('\n');
+			for (int j = 0; j < this.board.columns(); j++){
+				if (isFilled(i + 1,j + 1))
+					str.append(getPiece(i + 1, j + 1).toChar());
+				else
+					str.append('.');
+			}str.append(' ').append(this.board.getRowClue(i + 1)).append('\n');
 		}
 		for (int i = 1; i <= this.board.columns(); i++)
 			str.append(this.board.getColClue(i));
