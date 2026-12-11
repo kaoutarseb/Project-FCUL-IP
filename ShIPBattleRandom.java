@@ -1,5 +1,9 @@
 import java.util.Random;
 
+/**
+ * Gerador aleatório de tabuleiros pré-definidos para o jogo ShIPBattle,
+ * garantindo que nenhum tabuleiro é repetido dentro da mesma dimensão.
+ */
 public class ShIPBattleRandom {
 
 	private Random rdom = new Random();
@@ -56,7 +60,7 @@ public class ShIPBattleRandom {
 	private String[] boards5x4 = {board5x4_1, board5x4_2, board5x4_3};
 	
 
-	private 	 String board6x6_1 = 
+	private String board6x6_1 = 
 					"..X...4"
                   + "......0"
                   + "......4"
@@ -65,7 +69,7 @@ public class ShIPBattleRandom {
                   + "......1"
                   + "311221";
 
-	private 	 String board7x3_1 = 
+	private String board7x3_1 = 
 					"T..1"
                   + "..X1"
                   + "...1"
@@ -75,13 +79,20 @@ public class ShIPBattleRandom {
                   + "...2"
                   + "604";
 
-	private 	 String board3x7_1 = 
+	private String board3x7_1 = 
 					".......6"
                   + ".......0"
                   + ".......4"
                   + "2221111";
 
-
+	/**
+	 * Remove um tabuleiro específico de um vetor de tabuleiros, devolvendo um novo
+	 * vetor com menos um elemento ou {@code null} caso não restem tabuleiros.
+	 *
+	 * @param boards vetor original de representações textuais de tabuleiros
+	 * @param board representação textual do tabuleiro a remover
+	 * @return novo vetor sem o tabuleiro indicado, ou {@code null} se o vetor ficar vazio
+	 */
 	public static String[] removeBoard(String[] boards, String board)
 	{
 		if (boards.length == 1)
@@ -97,6 +108,14 @@ public class ShIPBattleRandom {
 		return restboards;
 	}
 	
+	/**
+	 * Seleciona e remove aleatoriamente a representação textual de um tabuleiro
+	 * disponível com as dimensões especificadas.
+	 *
+	 * @param rows número de linhas do tabuleiro
+	 * @param cols número de colunas do tabuleiro
+	 * @return representação textual do tabuleiro sorteado, ou {@code null} se não houver disponíveis
+	 */
 	public String randomBoard(int rows, int cols)
 	{
 		String board;
@@ -128,6 +147,15 @@ public class ShIPBattleRandom {
 		return this.board6x6_1;
 	}
 
+	/**
+	 * Extrai os índices lineares (de {@code 0} a {@code rows * cols - 1}) das casas
+	 * inicialmente preenchidas a partir da representação textual do tabuleiro.
+	 *
+	 * @param board representação textual compacta do tabuleiro
+	 * @param rows número de linhas do tabuleiro
+	 * @param cols número de colunas do tabuleiro
+	 * @return vetor com as posições das casas inicialmente preenchidas
+	 */
 	public static int[] parsingCells(String board, int rows, int cols)
 	{
 		int count = 0;
@@ -148,6 +176,15 @@ public class ShIPBattleRandom {
 		return cellsInitiallyFilled;
 	}
 
+	/**
+	 * Extrai as peças iniciais presentes no tabuleiro pela ordem em que aparecem
+	 * na sua representação textual.
+	 *
+	 * @param board representação textual compacta do tabuleiro
+	 * @param rows número de linhas do tabuleiro
+	 * @param cols número de colunas do tabuleiro
+	 * @return vetor com as peças correspondentes às casas inicialmente preenchidas
+	 */
 	public static Piece[] parsingPieces(String board, int rows, int cols)
 	{
 		int count = 0;
@@ -165,6 +202,15 @@ public class ShIPBattleRandom {
 		return inPieces;
 	}
 
+	/**
+	 * Extrai as pistas numéricas de cada coluna a partir da representação textual
+	 * do tabuleiro.
+	 *
+	 * @param board representação textual compacta do tabuleiro
+	 * @param rows número de linhas do tabuleiro
+	 * @param cols número de colunas do tabuleiro
+	 * @return vetor com o número de segmentos de navio por coluna
+	 */
 	public static int[] parsingCol(String board, int rows, int cols)
 	{
 		int[] colClues = new int[cols];
@@ -174,6 +220,15 @@ public class ShIPBattleRandom {
 		return colClues;
 	}
 
+	/**
+	 * Extrai as pistas numéricas de cada linha a partir da representação textual
+	 * do tabuleiro.
+	 *
+	 * @param board representação textual compacta do tabuleiro
+	 * @param rows número de linhas do tabuleiro
+	 * @param cols número de colunas do tabuleiro
+	 * @return vetor com o número de segmentos de navio por linha
+	 */
 	public static int[] parsingRow(String board, int rows, int cols)
 	{
 		int[] rowClues = new int[rows];
@@ -183,6 +238,12 @@ public class ShIPBattleRandom {
 		return rowClues;
 	}
 
+	/**
+	 * Verifica se ainda existem tabuleiros disponíveis por sortear para as
+	 * dimensões definidas neste gerador.
+	 *
+	 * @return {@code true} se houver pelo menos um tabuleiro disponível; {@code false} caso contrário
+	 */
 	public boolean hasNextBoard()
 	{
 		if (rows == 5 && cols == 4)
@@ -198,6 +259,13 @@ public class ShIPBattleRandom {
 		return false;	
 	}
 
+	/**
+	 * Gera e devolve o próximo tabuleiro aleatório para as dimensões configuradas,
+	 * marcando-o como já utilizado.
+	 *
+	 * @return instância de {@code ShIPBattle} correspondente ao tabuleiro sorteado,
+	 *         ou {@code null} se já não existirem tabuleiros disponíveis
+	 */
 	public ShIPBattle nextBoard()
 	{
 		String board = randomBoard(rows, cols);
@@ -210,6 +278,13 @@ public class ShIPBattleRandom {
 		return (new ShIPBattle(rows, cols, cellsInitiallyFilled, initialPieces, rowClues, colClues));
 	}
 	
+	/**
+	 * Constrói um gerador aleatório de tabuleiros de ShIPBattle com as dimensões
+	 * especificadas.
+	 *
+	 * @param rows número de linhas dos tabuleiros a gerar
+	 * @param cols número de colunas dos tabuleiros a gerar
+	 */
 	public ShIPBattleRandom(int rows, int cols)
 	{
 		this.rows = rows;
