@@ -67,11 +67,18 @@ public class ShIPBattleTxt {
                 }
                 if (play >  11 || play < 0 ) 
                     System.out.print("Jogada inválida, tenta novamente : "); 
-                }while( play >  11 || play < 0 );
+            }while( play >  11 || play < 0 );
             
-            if (play >= 7 && play <= 11)
-                playMove2(reader, play,game);
-            else{
+            if (play > 7 && play <= 11){
+                playMove2(reader, play,game, hints);
+            }else if  (play == 7){
+                if (hints < 0){
+                    System.out.println("Já não tem mais dicas ");
+                } else{
+                    playMove2(reader, play,game, hints);
+                    hints --;
+                    }
+            } else if ( play < 7){
                 do{
                     System.out.print("Casa (0-index)? "); 
                     if (reader.hasNextInt())
@@ -103,7 +110,7 @@ public class ShIPBattleTxt {
         System.out.println("Parabéns, resolveste o tabuleiro");
     }
 
-    public static void playMove1(Scanner reader, int play, ShIPBattleGame game, int row, int col){
+    public static void playMove1(Scanner reader, int play, ShIPBattleGame game, int row, int col ){
         switch (play){
             case 0:
                 game.fill(row, col, Piece.WATER);
@@ -128,10 +135,16 @@ public class ShIPBattleTxt {
                 break;
         }
     }
-    public static void playMove2(Scanner reader, int play, ShIPBattleGame game){
+    public static void playMove2(Scanner reader, int play, ShIPBattleGame game, int hints){
+        int row,col;
         switch (play){
-                case 7:
-                game.unfill(getRow(reader), getCol(reader));
+            case 7:
+                row = getRow(reader);
+                col = getCol(reader);
+                if (game.hasInitialPiece(row, col))
+                    System.out.println("Não pode limpar uma peça inicial.");
+                else
+                    game.unfill(row,col);
                 break;
             case 8 :
                 game.fillRowWithWater(getRow(reader));
@@ -143,11 +156,12 @@ public class ShIPBattleTxt {
                 game.fillRemainingWithWater();
                 break;
             case 11 :
-                if (game.checkIfCorrectUsingHint())
+                if (game.checkIfCorrectUsingHint()){
                     System.out.println("Todas as casas preenchidas estão bem");
-                else
+                }else{
                     System.out.println("As casas preenchidas não estão bem");
-
+                }
+                
                 break;
         }
     }
@@ -163,6 +177,7 @@ public class ShIPBattleTxt {
             System.out.print("Coluna (começa em 1)? ");
             if (reader.hasNextInt())
                 col = reader.nextInt();
+    
         return col;
     }
     public static int getPos(Scanner reader){
