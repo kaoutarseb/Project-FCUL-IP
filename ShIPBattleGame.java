@@ -101,7 +101,7 @@ public class ShIPBattleGame {
 	{
 		for (int i = 0; i < this.board.rows(); i++)
 		{
-			for (int j = 0; j < this.board.rows(); j++)
+			for (int j = 0; j < this.board.columns(); j++)
 			{
 				if (this.boardGame[i][j] == null)
 					fill(i + 1, j + 1, Piece.WATER);
@@ -114,7 +114,7 @@ public class ShIPBattleGame {
 		this.hints--;
 		for (int i = 0; i < this.board.rows(); i++)
 		{
-			for (int j = 0; j < this.board.rows(); j++)
+			for (int j = 0; j < this.board.columns(); j++)
 			{
 				if (this.boardGame[i][j] != null && this.board.getPieceOfSolution(i + 1, j + 1) != this.boardGame[i][j])
 					return false;
