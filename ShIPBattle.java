@@ -1,5 +1,10 @@
 import java.util.Arrays;
 
+/**
+ * @author 67377 Gustavo Siqueira
+ * @author 67410 Kaoutar Sebbagh
+ * ShIPBattle
+ */
 public class ShIPBattle {
     private final int rows;
     private final int cols;

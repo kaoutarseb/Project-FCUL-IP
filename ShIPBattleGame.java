@@ -1,5 +1,6 @@
 /**
  * @author 67377 Gustavo Siqueira
+ * @author 67410 Kaoutar Sebbagh
  * Representa uma sessão de jogo de ShIPBattle, gerindo o estado atual do tabuleiro
  * preenchido pelo jogador, a verificação da solução e as dicas disponíveis.
  */
@@ -180,6 +181,7 @@ public class ShIPBattleGame {
 	public void fillRowWithWater(int row)
 	{
 		for (int j = 0; j < this.board.columns(); j++)
+			if (this.boardGame[row - 1][j] == null)
 			this.boardGame[row - 1][j] = Piece.WATER;
 	}
 
@@ -191,7 +193,8 @@ public class ShIPBattleGame {
 	public void fillColWithWater(int col)
 	{
 		for (int j = 0; j < this.board.rows(); j++)
-			this.boardGame[j][col - 1] = Piece.WATER;
+			if (this.boardGame[j][col-1] == null)
+				this.boardGame[j][col - 1] = Piece.WATER;
 	}
 
 	/**
